@@ -16,18 +16,16 @@ public class Main {
             arr[i] = Integer.parseInt(st.nextToken());
         }
         cnt = 0;
-        backtracking(0,0,0);
-        System.out.println(cnt);
-    }
-
-    public static void backtracking(int i, int tmp,int tcnt){
-        if(i == N){
-            if(tmp == S && tcnt > 0){
-                cnt++;
+        for(int i=0;i<(1<<N);i++){
+            int sum = 0; int tcnt = 0;
+            for(int j=0;j<N;j++){
+                if((i & (1 << j)) > 0){
+                    sum += arr[j];
+                    tcnt++;
+                }
             }
-            return ;
+            if(sum == S && tcnt > 0) cnt++;
         }
-        backtracking(i+1, tmp+arr[i], tcnt + 1);
-        backtracking(i+1, tmp, tcnt);
+        System.out.println(cnt);
     }
 }
